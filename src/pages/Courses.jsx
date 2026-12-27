@@ -1,4 +1,4 @@
-import {  useState, useEffect } from "react";
+import {  useState } from "react";
 import Card from "../components/Card";
 import courses from "../data/courses"
 import Stats from "../components/Stats";
@@ -6,17 +6,22 @@ import Filter from "../components/Filter";
 import "./courses.css";
 //Import Custom Hooks
 import useDocumentTitle from "../hooks/UseDocumentTitle";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 function Courses() {
-  const [search, setSearch] = useState("");
+  // const [search, setSearch] = useState("");
 
-  const [typeFilter, setTypeFilter] = useState("all");
+
 
   const [specialOnly, setSpecialOnly] = useState(false);
 
-  const [sortOrder, setSortOrder] = useState(()=>{
-    return localStorage.getItem("coursesOrder") ?? "default";
-  });
+  // const [sortOrder, setSortOrder] = useState(()=>{
+  //   return localStorage.getItem("coursesOrder") ?? "highest";
+  // });
+
+  const [sortOrder, setSortOrder] = useLocalStorage("coursesOrder","default")
+  const [typeFilter, setTypeFilter] = useLocalStorage("coursesCategory","all")
+  const [search, setSearch] = useLocalStorage("coursesSearch","")
 
   const usedTheFilter = search !== "" || typeFilter !== "all" ||specialOnly;
 
@@ -38,10 +43,6 @@ function Courses() {
   });
 
   useDocumentTitle("Courses | Elzero Web School");
-
-  useEffect(()=>{
-    localStorage.setItem("coursesOrder",sortOrder);
-  },[sortOrder]);
 
   if(sortOrder === "lowest"){
     allFilteredCourses.sort((a,b)=> {
