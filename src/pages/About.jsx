@@ -1,8 +1,12 @@
-import { useContext, useState } from "react";
-import AuthContext from "../context/AuthContext";
-function About() {
-  const {loggedUser} = useContext(AuthContext);
-  return <h2>About Page, {loggedUser.firstName}</h2>;
+//Import Custom Hooks
+import useDocumentTitle from "../hooks/UseDocumentTitle";
+
+// import { useContext } from "react";
+// import AuthContext from "../context/AuthContext";
+function About({title}) {
+  // const {loggedUser} = useContext(AuthContext);
+  useDocumentTitle(`${title} | Elzero Web Document`);
+  return <h2>About Page</h2>;
 }
 
 export default About;

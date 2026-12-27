@@ -1,10 +1,12 @@
 import { Link, useParams } from "react-router";
 import courses from "../data/courses";
 import "./course-details.css";
-
+//Import Custom Hooks
+import useDocumentTitle from "../hooks/UseDocumentTitle";
 function CourseDetails() {
   const { id } = useParams();
   const course = courses.find((course) => course.id === Number(id));
+  useDocumentTitle(`${course.title} course | Elzero Web School`);
   if (!course) {
     return (
       <div className="course-details-empty">

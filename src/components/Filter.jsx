@@ -5,7 +5,9 @@ function Filter({
   setTypeFilter,
   specialOnly,
   setSpecialOnly,
-})  {
+  sortOrder,
+  setSortOrder,
+}) {
   return (
     <div className="courses-search">
       <label className="courses-search-label" htmlFor="search">
@@ -37,8 +39,7 @@ function Filter({
           <input
             type="checkbox"
             checked={specialOnly}
-            onChange={(event) => setSpecialOnly(event.target.checked)}
-          />
+            onChange={(event) => setSpecialOnly(event.target.checked)}/>
           Special Courses Only
         </label>
 
@@ -48,11 +49,26 @@ function Filter({
             setSearch("");
             setTypeFilter("all");
             setSpecialOnly(false);
+            setSortOrder("default");
           }}
-          disabled={search === "" && typeFilter === "all" && !specialOnly}
-        >
+          disabled={
+            search === "" &&
+            typeFilter === "all" &&
+            !specialOnly &&
+            sortOrder === "default"
+          }>
           Reset
         </button>
+
+        <label htmlFor="price-sort">Sort Price</label>
+        <select
+          id="price-sort"
+          value={sortOrder}
+          onChange={(event) => setSortOrder(event.target.value)}>
+          <option value="default">Default Sorting</option>
+          <option value="lowest">Show Lowest Price First</option>
+          <option value="highest">Show Highest Price First</option>
+        </select>
       </div>
     </div>
   );

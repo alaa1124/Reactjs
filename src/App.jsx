@@ -1,6 +1,6 @@
 import MasterLayout from "./components/layout/MasterLayout";
 import SimpleLayout from "./components/layout/SimpleLayout";
-import { useState } from "react";
+// import { useState } from "react";
 // Import Pages
 import { Routes, Route } from "react-router";
 import Home from "./pages/Home";
@@ -19,12 +19,16 @@ function App() {
     <>
       <Routes>
         <Route element={<MasterLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/" element={<Home title="Home" />} />
+          <Route path="/about" element={<About title="about"/>} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetails />} />
-          <Route path="/users" element={<ProtectedRoute><Users /></ProtectedRoute>} />
-          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/users" element={<Users />} />
+            <Route path="/profile" element={<Profile />} />
+          </Route>
+
           <Route path="/login" element={<Login />} />
         </Route>
 
