@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router";
 import courses from "../data/courses";
 import "./course-details.css";
 //Import Custom Hooks
-import useDocumentTitle from "../hooks/UseDocumentTitle";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 function CourseDetails() {
   const { id } = useParams();
   const course = courses.find((course) => course.id === Number(id));

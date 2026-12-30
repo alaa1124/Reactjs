@@ -1,8 +1,11 @@
+// Import Layout
 import MasterLayout from "./components/layout/MasterLayout";
 import SimpleLayout from "./components/layout/SimpleLayout";
-// import { useState } from "react";
-// Import Pages
+
+// Imports From React
 import { Routes, Route } from "react-router";
+
+// Import Pages
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Courses from "./pages/Courses";
@@ -11,18 +14,19 @@ import NotFound from "./pages/NotFound";
 import CourseDetails from "./pages/CourseDetails";
 import Users from "./pages/Users";
 import Login from "./pages/Login";
-import Profile from "./pages/Login";
+import Profile from "./pages/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
-
+import Products from "./pages/Products";
 function App() {
   return (
     <>
       <Routes>
         <Route element={<MasterLayout />}>
-          <Route path="/" element={<Home title="Home" />} />
-          <Route path="/about" element={<About title="about"/>} />
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetails />} />
+          <Route path="/products" element={<Products />} />
 
           <Route element={<ProtectedRoute />}>
             <Route path="/users" element={<Users />} />

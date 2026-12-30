@@ -1,11 +1,13 @@
 import { useEffect, useState, useRef } from "react";
 import "./users.css";
+import PageTitle from "../components/PageTitle";
 
 function Users() {
 
-  const [ users, setUsers ] = useState([]);
-  const [ isLoading, setIsLoading ] = useState(true);
-  const [ error, setError ] = useState("");
+  const [users, setUsers] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [visibleCount,setVisibleCount] = useState(10);
 
   const usersHeadingRef = useRef(null);
   useEffect(() => {
@@ -23,14 +25,20 @@ function Users() {
 
   }, []);
 
-  function scrollToUsersPageTop(){
+  function scrollToUsersPageTop() {
     usersHeadingRef.current.scrollIntoView({
-      behavior:"smooth",
+      behavior: "smooth",
     })
   }
+
+  const visibleUsers = users.slice(0, visibleCount);
+
   return (
     <>
-      <h1 ref={usersHeadingRef}>Users</h1>
+      <div id="users-heading" ref={usersHeadingRef}>
+        <PageTitle title="Users" description="Users Page" />
+      </div>
+      {/* <h1 ref={usersHeadingRef}>Users</h1> */}
 
       {isLoading && <p>Users Is Loading ...</p>}
 
@@ -39,7 +47,7 @@ function Users() {
       {!isLoading && !error && users.length === 0 && <p>No Users To Show</p>}
 
       <div className="users-grid">
-        {users.map((user) => (
+        {visibleUsers.map((user) => (
           <article className="user-card" key={user.id}>
             <div className="user-card-header">
               <h2 className="user-card-name">
@@ -60,6 +68,16 @@ function Users() {
         ))}
         {/* <a href="#users-heading">Scroll To Users Heading Element</a> */}
         <button onClick={scrollToUsersPageTop}>Scroll To Top of The Page</button>
+        {visibleCount < users.length && (
+                  <button type="button" onClick={()=>{
+          // setVisibleCount(visibleCount+10)
+          // setVisibleCount(visibleCount+10)
+          // setVisibleCount(visibleCount+10)
+          setVisibleCount((previousValue)=> previousValue+10)
+          setVisibleCount((previousValue)=> previousValue+10)
+        }}>Show More</button>
+        )}
+
       </div>
     </>
   );
